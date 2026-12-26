@@ -112,6 +112,17 @@ agent. Two roll-up metrics keep you inside the always-free tier:
 Full rule table: [`docs/detection-rules.md`](docs/detection-rules.md) (R1–R11).
 Clinic cover notes: [`docs/clinic/OVERVIEW.md`](docs/clinic/OVERVIEW.md).
 
+## SIEM pipeline
+
+[`siem/`](siem) is a small Grafana + Loki + Promtail pipeline for Anglerfish logs:
+a Python enricher tags every event (actor class, intent, network, known campaigns)
+before Promtail ships it to Loki, and Grafana loads two dashboards and three alert
+rules. It can also take alerts from
+[traffic-analyzer](https://github.com/DhWonder/plaintext-suite/tree/main/tools/traffic-analyzer),
+whose SIEM connector correlates the same logs. [`siem/CASE-STUDY-CONTABO-ARTEX.md`](siem/CASE-STUDY-CONTABO-ARTEX.md)
+is a worked example: two hands-on sessions on the honeypot and the passive research
+that linked them to shared infrastructure.
+
 ## Containment model
 
 | Control | How |
@@ -181,6 +192,7 @@ anglerfish_cli.py           sensor / console / report / audit / notify
 config/persona.example.yaml
 deploy/aws/                 CloudFormation + CW agent config + helpers
 docs/                       detection rules, log schema, threat model, clinic
+siem/                       Grafana + Loki + Promtail pipeline and case study
 tests/
 scripts/                    cwagent rollout, egress guard, admin-ip updater
 ```
